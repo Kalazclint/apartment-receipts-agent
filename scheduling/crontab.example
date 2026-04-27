@@ -1,0 +1,6 @@
+# Apartment Receipts Agent — runs at 9:00 AM on the 20th of every month.
+# Install with:  crontab -e   (then paste the line below, edit paths first)
+#
+# minute hour day-of-month month day-of-week  command
+
+0 9 20 * * /ABSOLUTE/PATH/TO/apartment_receipts_agent/.venv/bin/python /ABSOLUTE/PATH/TO/apartment_receipts_agent/main.py >> /ABSOLUTE/PATH/TO/apartment_receipts_agent/run.log 2>&1

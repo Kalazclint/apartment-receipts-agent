@@ -1,0 +1,19 @@
+# OAuth credentials and token — NEVER commit these
+credentials.json
+token.json
+
+# Personal config (copy config.example.yaml → config.yaml and edit)
+config.yaml
+
+# PDF output
+receipts/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# macOS
+.DS_Store

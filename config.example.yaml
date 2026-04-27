@@ -1,0 +1,47 @@
+# =====================================================================
+# Apartment Receipts Agent — Configuration
+# Copy this file to `config.yaml` and edit the values below.
+# =====================================================================
+
+# Your name and unit number — used in the email signature.
+tenant:
+  name: "Clinton Akalazu"
+  unit: "204"
+
+# Where the receipts get sent every month.
+# REPLACE THIS with your apartment office's actual email address before running.
+recipient:
+  to: "akazclinton@gmail.com"
+  cc: []                       # optional, e.g. ["yourself@example.com"]
+
+# The Gmail account you read receipts from / send the email from.
+# Leave as null to use the default account associated with credentials.json
+# (the account you authorize the first time you run the script).
+sender:
+  email: null               # e.g. "clintonakalazu@gmail.com" — purely for display
+
+# Email subject line. {start} and {end} get replaced with the date range.
+email:
+  subject: "Uber/Lyft Receipts — {start} to {end} — Unit {unit}"
+
+# The two senders we strictly filter on. Do not change unless Uber/Lyft
+# change their sending addresses.
+sources:
+  - name: "Uber"
+    from_address: "noreply@uber.com"
+    subject_keyword: "trip"        # Uber receipts always contain "trip" — rejects promos
+  - name: "Lyft"
+    from_address: "no-reply@lyftmail.com"
+    subject_keyword: "ride"        # Lyft receipts always contain "ride" — rejects promos
+
+# Date window. The agent always pulls receipts from the
+# 21st of the previous month through the 20th of the current month.
+# These knobs let you change the cutoff days if your lease ever changes.
+date_window:
+  start_day: 21                # inclusive
+  end_day: 20                  # inclusive
+
+# Where rendered PDFs get written. Defaults to ./receipts/<YYYY-MM>/.
+# This folder is recreated each run.
+output:
+  pdf_dir: "./receipts"
